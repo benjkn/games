@@ -20,7 +20,7 @@
       <article class="legal">
         <p class="eyebrow">LEGAL</p>
         <h1>Privacy Policy</h1>
-        <p class="legal-updated">Last updated: 28 August 2026</p>
+        <p class="legal-updated">Last updated: 20 December 2026</p>
         <p>This policy describes how <strong>Tabletop</strong> (“we”, “us”) collects, uses, and shares information when you use our website at <a href="https://games-101.playfree.party/">https://games-101.playfree.party/</a> (the “Site”). Tabletop is a free collection of card and board games that you can play in your browser.</p>
 
         <h2>Information we collect</h2>
@@ -29,7 +29,7 @@
           <li><strong>Usage and device data.</strong> Pages and games you open, approximate duration, game outcomes, and similar events. We also store a random player identifier in your browser so we can tell return visits apart without knowing who you are.</li>
           <li><strong>Account data (optional).</strong> If you create an account, we store your email address, a hashed password, and the display name you choose. If you sign in with Google, we receive your Google account ID and, when Google provides them, your email address and name.</li>
           <li><strong>Multiplayer data.</strong> If you play online, we process your display name, room/session identifiers, and game moves so the match can run. Chat messages in a table are delivered to the other player in that session.</li>
-          <li><strong>Feedback.</strong> If you submit a bug report, we store the message and any name you include.</li>
+          <li><strong>Feedback.</strong> If you send a message from the support bubble, we receive the message and any name or email you choose to include. Name and email are optional, and you do not need an account.</li>
           <li><strong>Local game state.</strong> Your browser may keep sound preferences and a short snapshot of the current game so you can continue after a refresh.</li>
         </ul>
 
@@ -46,8 +46,13 @@
         <p>We share information with:</p>
         <ul>
           <li><strong>Google</strong> — Analytics and fonts.</li>
+          <li><strong>Slack</strong> — support-bubble messages, so the team can read them.</li>
+          <li><strong>Buy Me a Coffee</strong> — only if you click “Buy me a coffee”. See below.</li>
         </ul>
         <p>We may also disclose information if required by law or to protect the Site and its users.</p>
+
+        <h2>Buy Me a Coffee</h2>
+        <p>The footer has an optional “Buy me a coffee” button. Nothing is loaded from Buy Me a Coffee until you click it. When you do, a window from Buy Me a Coffee (buymeacoffee.com) opens inside our page, and that service, together with its payment processor, receives your device’s usual connection data and anything you enter there, such as your name, message and payment details. That data is handled under Buy Me a Coffee’s own privacy policy, not ours. We see only what Buy Me a Coffee shares with creators about a supporter, such as the name and message you choose to leave.</p>
 
         <h2>Children</h2>
         <p>The Site is a general-audience games collection and is <strong>not directed at children under 13</strong>. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, contact us and we will delete it.</p>
@@ -62,12 +67,58 @@
         <p>We may update this policy from time to time. The “Last updated” date at the top will change when we do. Continued use of the Site after an update means you accept the revised policy.</p>
 
         <h2>Contact</h2>
-        <p>Questions about this policy or a privacy request: open an issue at <a href="https://github.com/benjkn/games_101/issues" rel="noopener noreferrer" target="_blank">github.com/benjkn/games_101/issues</a>.</p>
+        <p>Questions about this policy or a privacy request: use the Feedback bubble, or open an issue at <a href="https://github.com/benjkn/games/issues" rel="noopener noreferrer" target="_blank">github.com/benjkn/games/issues</a>.</p>
       </article>
       <footer>
         <span>FREE ONLINE CARD GAMES · PLAY IN YOUR BROWSER</span>
-        <span><a href="privacy.html">Privacy</a> · © 2026 TABLETOP</span>
+        <span><button type="button" class="footer-bmc" id="bmc-open">☕ Buy me a coffee</button> · <a href="privacy.html">Privacy</a> · © 2026 TABLETOP</span>
       </footer>
     </main>
+    <div class="feedback-widget" id="feedbackWidget">
+      <button type="button" class="feedback-bubble" id="feedbackBubble" aria-expanded="false" aria-controls="feedbackPanel" aria-label="Feedback">
+        <span class="feedback-bubble-icon" aria-hidden="true">?</span>
+        <span class="feedback-bubble-label">Feedback</span>
+      </button>
+      <div class="feedback-panel" id="feedbackPanel" role="dialog" aria-labelledby="feedbackTitle" hidden>
+        <div class="feedback-panel-head">
+          <div>
+            <p class="eyebrow">SUPPORT</p>
+            <h2 class="feedback-title" id="feedbackTitle">Share your feedback</h2>
+          </div>
+          <button type="button" class="feedback-close" id="feedbackClose" aria-label="Close">×</button>
+        </div>
+        <p class="feedback-note">Name and email are optional. Leave them empty to stay anonymous. No account needed.</p>
+        <form class="feedback-form" id="feedbackForm">
+          <label class="feedback-field">
+            <span>Message</span>
+            <textarea id="feedbackMessage" name="message" rows="5" maxlength="2000" placeholder="What should we know?" required></textarea>
+          </label>
+          <label class="feedback-field">
+            <span>Name (optional)</span>
+            <input type="text" id="feedbackName" name="name" maxlength="80" placeholder="How we should address you" autocomplete="name" />
+          </label>
+          <label class="feedback-field">
+            <span>Email (optional)</span>
+            <input type="email" id="feedbackEmail" name="email" maxlength="254" placeholder="If you want a reply" autocomplete="email" />
+          </label>
+          <label class="feedback-trap" aria-hidden="true">Website<input type="text" id="feedbackWebsite" name="website" tabindex="-1" autocomplete="off" /></label>
+          <p class="feedback-error" id="feedbackError" role="alert"></p>
+          <button type="submit" class="feedback-submit" id="feedbackSubmit">Send feedback</button>
+        </form>
+        <div class="feedback-thanks" id="feedbackThanks" hidden>
+          <p class="feedback-success" role="status">Thank you! Your message reached the Tabletop team.</p>
+          <button type="button" class="feedback-submit" id="feedbackThanksClose">Close</button>
+        </div>
+      </div>
+    </div>
+    <dialog id="bmc-dialog" class="bmc-dialog" aria-label="Buy me a coffee" data-src="https://buymeacoffee.com/widget/page/ben.kn.dev?description=Support%20Tabletop&amp;color=%2318372f">
+      <div class="bmc-head">
+        <a href="https://buymeacoffee.com/ben.kn.dev" target="_blank" rel="noopener">Open in a new tab</a>
+        <button type="button" class="bmc-close" id="bmc-close" aria-label="Close">✕</button>
+      </div>
+      <iframe id="bmc-frame" title="Buy me a coffee" allow="payment" loading="lazy"></iframe>
+    </dialog>
+    <script src="js/bmc.js"></script>
+    <script src="js/feedback.js"></script>
   </body>
 </html>

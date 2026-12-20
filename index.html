@@ -55,7 +55,7 @@
           <article class="game-tile werewolf" data-game="werewolf" data-external-href="https://lerman01.github.io/OneNightUltimateWerewolf/?origin=sg" tabindex="0" role="link" aria-label="Open Werewolf"><div class="tile-art werewolf-art"><i>☾</i><b>W</b></div><div class="tile-copy"><p class="game-number">17 · SOCIAL DEDUCTION</p><h3>Werewolf</h3><p>One Night Ultimate Werewolf — find the werewolf.</p><span class="play-button">Open Werewolf <span>↗</span></span></div></article>
         </div>
       </section>
-      <footer><span>FREE ONLINE CARD GAMES · PLAY IN YOUR BROWSER</span><span><a href="privacy.html">Privacy</a> · © 2026 TABLETOP</span></footer>
+      <footer><span>FREE ONLINE CARD GAMES · PLAY IN YOUR BROWSER</span><span><button type="button" class="footer-bmc" id="bmc-open">☕ Buy me a coffee</button> · <a href="privacy.html">Privacy</a> · © 2026 TABLETOP</span></footer>
     </main>
 
     <section class="game-screen" id="gameScreen" aria-hidden="true">
@@ -65,35 +65,52 @@
     </section>
     <div class="toast" id="toast"></div>
     <div class="feedback-widget" id="feedbackWidget">
-      <button type="button" class="feedback-bubble" id="feedbackBubble" aria-expanded="false" aria-controls="feedbackPanel" aria-label="Report a bug">
+      <button type="button" class="feedback-bubble" id="feedbackBubble" aria-expanded="false" aria-controls="feedbackPanel" aria-label="Feedback">
         <span class="feedback-bubble-icon" aria-hidden="true">?</span>
-        <span class="feedback-bubble-label">Help</span>
+        <span class="feedback-bubble-label">Feedback</span>
       </button>
       <div class="feedback-panel" id="feedbackPanel" role="dialog" aria-labelledby="feedbackTitle" hidden>
         <div class="feedback-panel-head">
           <div>
             <p class="eyebrow">SUPPORT</p>
-            <h2 class="feedback-title" id="feedbackTitle">Report a bug</h2>
+            <h2 class="feedback-title" id="feedbackTitle">Share your feedback</h2>
           </div>
           <button type="button" class="feedback-close" id="feedbackClose" aria-label="Close">×</button>
         </div>
-        <p class="feedback-note">Something broken? Tell us what happened. To follow progress on your report—or to add photos, links, and other details—<a id="feedbackGithubLink" href="https://github.com/benjkn/games_101/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
+        <p class="feedback-note">Name and email are optional. Leave them empty to stay anonymous. No account needed.</p>
         <form class="feedback-form" id="feedbackForm">
           <label class="feedback-field">
-            <span>Your name (optional)</span>
-            <input type="text" id="feedbackName" name="name" maxlength="24" placeholder="How we should address you" autocomplete="nickname" />
+            <span>Message</span>
+            <textarea id="feedbackMessage" name="message" rows="5" maxlength="2000" placeholder="What should we know?" required></textarea>
           </label>
           <label class="feedback-field">
-            <span>What went wrong?</span>
-            <textarea id="feedbackMessage" name="message" rows="5" maxlength="2000" placeholder="Steps to reproduce, what you expected, what happened instead…" required></textarea>
+            <span>Name (optional)</span>
+            <input type="text" id="feedbackName" name="name" maxlength="80" placeholder="How we should address you" autocomplete="name" />
           </label>
+          <label class="feedback-field">
+            <span>Email (optional)</span>
+            <input type="email" id="feedbackEmail" name="email" maxlength="254" placeholder="If you want a reply" autocomplete="email" />
+          </label>
+          <label class="feedback-trap" aria-hidden="true">Website<input type="text" id="feedbackWebsite" name="website" tabindex="-1" autocomplete="off" /></label>
           <p class="feedback-error" id="feedbackError" role="alert"></p>
-          <p class="feedback-success" id="feedbackSuccess" hidden role="status">Thanks! Your report was sent.</p>
           <button type="submit" class="feedback-submit" id="feedbackSubmit">Send feedback</button>
         </form>
+        <div class="feedback-thanks" id="feedbackThanks" hidden>
+          <p class="feedback-success" role="status">Thank you! Your message reached the Tabletop team.</p>
+          <button type="button" class="feedback-submit" id="feedbackThanksClose">Close</button>
+        </div>
       </div>
     </div>
+    <dialog id="bmc-dialog" class="bmc-dialog" aria-label="Buy me a coffee" data-src="https://buymeacoffee.com/widget/page/ben.kn.dev?description=Support%20Tabletop&amp;color=%2318372f">
+      <div class="bmc-head">
+        <a href="https://buymeacoffee.com/ben.kn.dev" target="_blank" rel="noopener">Open in a new tab</a>
+        <button type="button" class="bmc-close" id="bmc-close" aria-label="Close">✕</button>
+      </div>
+      <iframe id="bmc-frame" title="Buy me a coffee" allow="payment" loading="lazy"></iframe>
+    </dialog>
     
+    <script src="js/bmc.js"></script>
+    <script src="js/feedback.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

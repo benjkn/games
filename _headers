@@ -7,3 +7,6 @@
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
   Cache-Control: no-store
+
+/*
+  Permissions-Policy: payment=(self "https://buymeacoffee.com")
