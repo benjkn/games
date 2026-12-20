@@ -17,10 +17,19 @@ function feedbackApiUrl() {
   return '/api/feedback';
 }
 
+function setBubbleEnabled(enabled) {
+  const bubble = select('#feedbackBubble');
+  if (!bubble) return;
+  bubble.disabled = !enabled;
+  bubble.setAttribute('aria-disabled', enabled ? 'false' : 'true');
+  bubble.title = enabled ? '' : 'Feedback isn’t available right now.';
+}
+
 function setPanelOpen(open) {
   const bubble = select('#feedbackBubble');
   const panel = select('#feedbackPanel');
   if (!bubble || !panel) return;
+  if (open && bubble.disabled) return;
   bubble.setAttribute('aria-expanded', open ? 'true' : 'false');
   panel.hidden = !open;
   if (open) {
@@ -46,6 +55,24 @@ function errorMessage(result) {
   return fieldErrors.message || fieldErrors.name || fieldErrors.email || 'Could not send your message. Please try again.';
 }
 
+async function refreshFeedbackAvailability() {
+  if (window.__TABLETOP_FEEDBACK_CONFIGURED__ === false) {
+    setBubbleEnabled(false);
+    return;
+  }
+  try {
+    const response = await fetch(feedbackApiUrl(), { method: 'GET' });
+    const result = await response.json().catch(() => ({}));
+    if (response.ok && typeof result.enabled === 'boolean') {
+      setBubbleEnabled(result.enabled);
+      return;
+    }
+    setBubbleEnabled(true);
+  } catch {
+    setBubbleEnabled(window.__TABLETOP_FEEDBACK_CONFIGURED__ !== false);
+  }
+}
+
 function initFeedback() {
   const bubble = select('#feedbackBubble');
   const panel = select('#feedbackPanel');
@@ -53,7 +80,11 @@ function initFeedback() {
   const closeBtn = select('#feedbackClose');
   if (!bubble || !panel || !form) return;
 
+  setBubbleEnabled(false);
+  refreshFeedbackAvailability();
+
   bubble.addEventListener('click', () => {
+    if (bubble.disabled) return;
     if (panel.hidden) {
       form.reset();
       showThanks(false);

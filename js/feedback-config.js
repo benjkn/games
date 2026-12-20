@@ -1,0 +1,1 @@
+window.__TABLETOP_FEEDBACK_CONFIGURED__=true;

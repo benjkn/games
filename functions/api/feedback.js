@@ -1,4 +1,4 @@
-import { handleFeedback } from '../lib/feedback-core.js';
+import { feedbackEnabled, handleFeedback } from '../lib/feedback-core.js';
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -7,13 +7,17 @@ function json(status, body) {
       'Content-Type': 'application/json; charset=utf-8',
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     },
   });
 }
 
 export async function onRequestOptions() {
   return json(204, {});
+}
+
+export async function onRequestGet({ env }) {
+  return json(200, { ok: true, enabled: feedbackEnabled(env.SLACK_WEBHOOK_URL) });
 }
 
 export async function onRequestPost({ request, env }) {

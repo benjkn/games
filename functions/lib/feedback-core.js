@@ -29,6 +29,10 @@ function isRateLimited(key, { limit, windowMs }) {
   return current.count > limit;
 }
 
+export function feedbackEnabled(webhookUrl) {
+  return Boolean(slackWebhookUrl(webhookUrl));
+}
+
 function slackWebhookUrl(value) {
   const url = trimmed(value);
   if (!url) return null;
