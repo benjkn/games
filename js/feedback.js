@@ -10,6 +10,10 @@ function feedbackApiUrl() {
   if (port === '4173' || ((hostname === 'localhost' || hostname === '127.0.0.1') && port && port !== '8080')) {
     return `${protocol}//${hostname}:4174/api/feedback`;
   }
+  // GitHub Pages is static and returns 405 for POST. Cloudflare is the host that can run /api/feedback.
+  if (hostname.endsWith('.github.io')) {
+    return 'https://games-101.playfree.party/api/feedback';
+  }
   return '/api/feedback';
 }
 
