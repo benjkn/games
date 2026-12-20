@@ -56,20 +56,17 @@ function errorMessage(result) {
 }
 
 async function refreshFeedbackAvailability() {
-  if (window.__TABLETOP_FEEDBACK_CONFIGURED__ === false) {
+  const onGitHubPages = window.location.hostname.endsWith('.github.io');
+  if (window.__TABLETOP_FEEDBACK_CONFIGURED__ === false || (onGitHubPages && window.__TABLETOP_FEEDBACK_CONFIGURED__ !== true)) {
     setBubbleEnabled(false);
     return;
   }
   try {
     const response = await fetch(feedbackApiUrl(), { method: 'GET' });
     const result = await response.json().catch(() => ({}));
-    if (response.ok && typeof result.enabled === 'boolean') {
-      setBubbleEnabled(result.enabled);
-      return;
-    }
-    setBubbleEnabled(true);
+    setBubbleEnabled(response.ok && result.enabled === true);
   } catch {
-    setBubbleEnabled(window.__TABLETOP_FEEDBACK_CONFIGURED__ !== false);
+    setBubbleEnabled(false);
   }
 }
 
