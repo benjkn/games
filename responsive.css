@@ -37,6 +37,10 @@
     display: none;
   }
 
+  .brand {
+    margin-right: auto;
+  }
+
   .topbar {
     --topbar-height: 60px;
     height: 60px;
@@ -89,10 +93,10 @@
 
   .multiplayer-btn,
   .leave-multiplayer-btn,
-  .header-auth-btn {
+  .game-header .header-auth-btn {
     padding: 10px 12px;
     font-size: 11px;
-    flex: 1 1 auto;
+    flex: none;
     text-align: center;
     max-width: 100%;
   }
@@ -536,6 +540,10 @@
 
   .game-tile:hover {
     transform: none;
+  }
+
+  .game-tile {
+    border-radius: 16px;
   }
 
   .tile-art {
