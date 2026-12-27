@@ -1223,6 +1223,21 @@ body.in-game .header-auth-panel {
   max-width: none;
 }
 
+/* Cards of a won trick on their way to the player who gets them (tichu-sweep.js) */
+.tichu-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tichu-sweep .tichu-sweep-card {
+  position: absolute;
+  margin: 0;
+  transform-origin: center;
+}
+
 .tichu-table .tichu-trick ~ .table-message {
   top: auto;
   bottom: calc(var(--table-hand-height) + 90px);
