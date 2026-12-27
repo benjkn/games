@@ -277,6 +277,11 @@ footer {
   border-bottom-color: #ddd4c6;
 }
 
+/* The game covers the whole window, so the home page behind it must not scroll */
+body.in-game {
+  overflow: hidden;
+}
+
 body.in-game .header-auth-panel {
   top: 72px;
 }
