@@ -1128,6 +1128,55 @@ body.in-game .header-auth-panel {
   padding-right: 8px;
 }
 
+/* Call Tichu: left of the cards and as tall as them. The cards overlap more
+   when needed, so the button and all 14 cards fit the width. */
+.tichu-table {
+  --tichu-call-w: 72px;
+  --tichu-call-gap: 12px;
+  --tichu-card-overlap: calc(var(--card-face-w-hand) * -0.44 + 4px);
+}
+
+.tichu-call-btn {
+  order: -1;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: var(--tichu-call-w);
+  height: var(--card-face-h-hand);
+  margin: 0 var(--tichu-call-gap) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #dce6de;
+  color: var(--ink);
+  font: 600 14px/1.2 var(--sans);
+  box-shadow: 1px 2px 4px #0005;
+  cursor: pointer;
+}
+
+.tichu-call-btn:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+
+.tichu-call-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tichu-table .hand:has(.tichu-call-btn) {
+  gap: 0;
+}
+
+.tichu-table .hand:has(.tichu-call-btn) .game-card:not(:first-child) {
+  margin-left: min(
+    var(--tichu-card-overlap),
+    calc((100% - var(--tichu-call-w) - var(--tichu-call-gap) - var(--card-face-w-hand)) / 13 - var(--card-face-w-hand))
+  );
+}
+
 .tichu-table .hand-label,
 .tichu-table .pass-controls.tichu-play-controls {
   left: 0;
@@ -1183,11 +1232,6 @@ body.in-game .header-auth-panel {
   gap: 8px;
 }
 
-.tichu-received-panel #callTichuLive {
-  background: #dce6de;
-  color: var(--ink);
-}
-
 .tichu-received-panel > button {
   margin: 10px 3px 0;
 }
@@ -1212,6 +1256,9 @@ body.in-game .header-auth-panel {
   }
 
   .tichu-table {
+    --tichu-call-w: 46px;
+    --tichu-call-gap: 6px;
+    --tichu-card-overlap: calc(var(--card-face-w-hand) * -0.58);
     padding: 12px 8px 10px;
   }
 
@@ -1242,6 +1289,10 @@ body.in-game .header-auth-panel {
 
   .tichu-table .hand .game-card:not(:first-child) {
     margin-left: calc(var(--card-face-w-hand) * -0.58);
+  }
+
+  .tichu-call-btn {
+    font-size: 12px;
   }
 
   .tichu-table .exchange-slot {
