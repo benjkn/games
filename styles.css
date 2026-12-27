@@ -219,13 +219,23 @@ body.in-game .google-auto-placed{display:none!important}
   .game-card.special .special-name{font-size:6px;letter-spacing:.06em}
 }
 .tichu-name-line{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
-.tichu-call-badge{display:inline-grid;place-items:center;border-radius:4px;font:700 var(--mono);line-height:1;letter-spacing:.02em;flex:none;vertical-align:middle}
-.tichu-call-badge.tichu{min-width:17px;height:17px;padding:0 4px;font-size:9px;background:#e9b54e;color:var(--ink);border:1px solid #c89430;box-shadow:0 1px 2px #0003}
-.tichu-call-badge.grand{min-width:24px;height:20px;padding:0 5px;font-size:10px;background:linear-gradient(135deg,#f8d060,#e87830);color:var(--ink);border:1px solid #c06018;box-shadow:0 0 8px #f0a03055,0 1px 2px #0004}
+.tichu-call-badge{display:inline-grid;place-items:center;flex:none;padding:5px 10px;border-radius:999px;font:700 13px/1 var(--sans);letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.tichu-call-badge.tichu{background:#f2bf55;color:#18372f;box-shadow:0 2px 6px #0005}
+.tichu-call-badge.grand{padding:6px 12px;font-size:14px;background:#c93a2b;color:#fff;box-shadow:0 0 0 2px #f2bf55,0 3px 10px #0006}
+.tichu-call-badge.just-called{animation:tichu-called .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tichu-called{from{transform:scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tichu-call-badge.just-called{animation:none}}
+.tichu-avatar.called-tichu{box-shadow:0 0 0 2px #1a5143,0 0 0 5px #f2bf55}
+.tichu-avatar.called-grand{background:#c93a2b;color:#fff;box-shadow:0 0 0 2px #1a5143,0 0 0 5px #f2bf55,0 0 18px 6px #f2bf5588}
+/* Side players: above the avatar and two lines tall, clear of the cards and buttons in the middle */
+.tichu-avatar .tichu-call-badge{position:absolute;z-index:2;bottom:calc(100% + 10px);width:min-content;padding:6px 9px;border-radius:12px;white-space:normal;text-align:center;font-size:13px;line-height:1.1}
+.opponent.left .tichu-call-badge{left:-7px}
+.opponent.right .tichu-call-badge{right:-7px}
+/* Your own: one line between the buttons and your cards */
+.hand-label .tichu-call-badge{padding:2px 9px;font-size:12px;line-height:14px}
+.hand-label .tichu-call-badge.grand{box-shadow:0 0 0 1px #f2bf55}
 .hand-label .tichu-name-line{color:#eef6f1;font-weight:600}
 .tichu-avatar{position:relative}
-.tichu-avatar-call{position:absolute;right:-6px;bottom:-4px;display:flex;pointer-events:none}
-.tichu-avatar-call .tichu-call-badge{box-shadow:0 2px 6px #0006}
 .tichu-received-panel{top:44%;z-index:4}
 .tichu-received-cards{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,18px);margin:8px 0 4px;flex-wrap:wrap}
 .tichu-received-slot{display:flex;flex-direction:column;align-items:center;gap:4px}
