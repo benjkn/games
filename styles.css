@@ -9,6 +9,8 @@
 .mp-wait-note{margin:0 0 12px;font-size:13px;line-height:1.45;color:#5a6d80}
 .mp-wait-cancel{margin-top:4px;padding:8px 14px;border:0;border-radius:4px;background:#dce6de;color:var(--ink);font:11px var(--mono);cursor:pointer}
 .mp-wait-cancel:hover{background:#cfdad2}
+.mp-connection-note{position:fixed;left:50%;top:84px;z-index:12;transform:translateX(-50%);max-width:min(440px,calc(100vw - 32px));width:max-content;margin:0;padding:10px 16px;border-radius:999px;background:#fff3cf;color:#4b3a06;border:1px solid #e0c56a;font:600 13px/1.4 var(--sans);text-align:center;box-shadow:0 8px 24px #113e3428}
+.mp-connection-note[hidden]{display:none}
 .mp-matchmaking-overlay{position:fixed;inset:0;z-index:11;display:grid;place-content:center;padding:24px;background:#18372f55;backdrop-filter:blur(2px);text-align:center}
 .mp-matchmaking-overlay[hidden]{display:none!important}
 .mp-matchmaking-overlay .mp-wait-pulse,.mp-matchmaking-overlay .mp-wait-note{max-width:min(420px,90vw);margin-left:auto;margin-right:auto;padding:0 16px;color:#eef6f1}
