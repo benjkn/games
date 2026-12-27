@@ -361,7 +361,7 @@ body.in-game .header-auth-panel {
 }
 
 .action-panel button:not(:disabled):hover,
-.pass-controls button:not(:disabled):hover {
+.pass-controls button:not(:disabled, [aria-disabled="true"]):hover {
   filter: brightness(1.06);
 }
 
@@ -408,6 +408,9 @@ body.in-game .header-auth-panel {
 }
 
 .toast {
+  /* Above the game screen (10) and the dialogs over it (up to 25) */
+  z-index: 30;
+  pointer-events: none;
   border-radius: 999px;
   font: 13px var(--sans);
 }
