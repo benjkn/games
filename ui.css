@@ -14,6 +14,8 @@ body {
 }
 
 .shell {
+  min-height: 100dvh;
+  /* Room for the floating feedback bubble below the footer */
   padding-bottom: 72px;
 }
 
@@ -256,12 +258,26 @@ body {
 }
 
 footer {
+  margin-top: auto; /* bottom of the window on short pages */
   height: auto;
   min-height: 64px;
   padding: 16px 0 8px;
   color: #6d7e75;
   font: 13px var(--sans);
   letter-spacing: 0;
+}
+
+/* Wide enough for the footer and the feedback bubble to share the bottom row */
+@media (min-width: 721px) {
+  .shell {
+    --shell-inset: clamp(24px, 5vw, 76px);
+    padding-bottom: 0;
+  }
+
+  footer {
+    /* End the links before the bubble, which takes up to 150px of the window's right side */
+    padding-right: max(0px, 160px - var(--shell-inset) - max(0px, (100vw - 1440px) / 2));
+  }
 }
 
 .game-screen {
@@ -916,8 +932,8 @@ body.in-game .header-auth-panel {
 }
 
 .lobby-page {
+  width: 100%;
   max-width: 760px;
-  min-height: 60vh;
   margin: 0 auto;
   padding: 28px 0 36px;
 }
@@ -1055,10 +1071,15 @@ body.in-game .header-auth-panel {
   font: 13px/1.45 var(--sans);
 }
 
-.lobby-seats {
-  color: #5d6f66;
-  font: 600 13px var(--sans);
+.lobby-table .lobby-seats {
   font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lobby-seats strong {
+  display: block;
+  color: var(--ink);
 }
 
 .lobby-table-full {
