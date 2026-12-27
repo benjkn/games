@@ -1137,6 +1137,9 @@ body.in-game .header-auth-panel {
   --tichu-call-w: 72px;
   --tichu-call-gap: 12px;
   --tichu-card-overlap: calc(var(--card-face-w-hand) * -0.44 + 4px);
+  /* The cards, the 10px below them, the 12px a selected card rises and a gap:
+     the label and everything above it stay clear of a selected card */
+  --table-hand-height: calc(var(--card-face-h-hand) + 26px);
 }
 
 .tichu-call-btn {
