@@ -1092,3 +1092,282 @@ body.in-game .header-auth-panel {
     text-align: center;
   }
 }
+
+/* ---------- Tichu table: close to square, scoreboard beside it ---------- */
+
+.tichu-side-scores {
+  display: none;
+}
+
+.game-area:has(.tichu-table) {
+  --tichu-table-h: clamp(520px, calc(100dvh - 107px), 820px);
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.tichu-table {
+  width: min(100%, calc(var(--tichu-table-h) * 1.14));
+  height: var(--tichu-table-h);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.tichu-table .players {
+  min-height: 0;
+}
+
+/* The controls sit above the hand here, so the cards can use the full width */
+.tichu-table .hand {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.tichu-table .hand-label,
+.tichu-table .pass-controls.tichu-play-controls {
+  left: 0;
+  right: 0;
+}
+
+/* Partner: name beside the avatar and smaller cards, to leave the middle free */
+.tichu-table .opponent.top {
+  flex-flow: row wrap;
+  justify-content: center;
+  text-align: left;
+  width: max-content;
+}
+
+.tichu-table .opponent.top .card-stack {
+  --card-face-h: 58px;
+  flex: 0 0 100%;
+}
+
+.tichu-table .tichu-prompt {
+  width: min(440px, calc(100% - 100px));
+}
+
+.tichu-prompt .tichu-received-panel {
+  position: static;
+  transform: none;
+  max-width: 100%;
+}
+
+/* Tricks get the space between the partner and the controls: a row for the
+   partner's cards, one for the sides and one for yours */
+.tichu-table .tichu-trick {
+  top: 100px;
+  bottom: calc(var(--table-hand-height) + 112px);
+  width: calc(100% - 120px);
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.tichu-table .tichu-trick .trick-seat {
+  max-width: none;
+}
+
+.tichu-table .tichu-trick ~ .table-message {
+  top: auto;
+  bottom: calc(var(--table-hand-height) + 90px);
+}
+
+.tichu-exchange-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tichu-received-panel #callTichuLive {
+  background: #dce6de;
+  color: var(--ink);
+}
+
+.tichu-received-panel > button {
+  margin: 10px 3px 0;
+}
+
+.tichu-hand-complete .tichu-player-points.player-1 {
+  top: 40px;
+}
+
+.tichu-pass-hint {
+  flex: 0 0 100%;
+  margin: 0;
+  color: #ffe2a3;
+  font: 600 13px var(--sans);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .game-area:has(.tichu-table) {
+    --tichu-table-h: clamp(420px, calc(100dvh - 126px), 640px);
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .tichu-table {
+    padding: 12px 8px 10px;
+  }
+
+  .tichu-table .opponent.top .card-stack {
+    --card-face-h: 44px;
+  }
+
+  .tichu-table .tichu-trick {
+    top: 88px;
+    width: calc(100% - 90px);
+    bottom: calc(var(--table-hand-height) + 130px);
+  }
+
+  .tichu-table .tichu-trick ~ .table-message {
+    bottom: calc(var(--table-hand-height) + 96px);
+  }
+
+  .tichu-table .tichu-prompt .table-message {
+    width: 100%;
+  }
+
+  /* All 14 cards fit across a phone */
+  .tichu-table .hand {
+    gap: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .tichu-table .hand .game-card:not(:first-child) {
+    margin-left: calc(var(--card-face-w-hand) * -0.58);
+  }
+
+  .tichu-table .exchange-slot {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .tichu-table .exchange-slot em {
+    font-size: 8px;
+    text-align: center;
+  }
+}
+
+@media (min-width: 961px) {
+  .game-layout:has(.tichu-side-scores) {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--tichu-table-h) * 1.14)) 260px;
+    grid-template-rows: minmax(0, 1fr);
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    height: var(--tichu-table-h);
+  }
+
+  .game-layout:has(.tichu-side-scores) .game-layout-main {
+    display: contents;
+  }
+
+  .game-layout:has(.tichu-side-scores) .tichu-table {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 100%;
+  }
+
+  .tichu-side-scores {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    align-self: start;
+    min-height: 0;
+    max-height: 100%;
+    padding: 18px;
+    border: 1px solid #e0d7c9;
+    border-radius: 18px;
+    background: #fffdf8;
+    box-shadow: var(--shadow-tile);
+    color: var(--ink);
+  }
+
+  /* Online: the chat takes the rest of the side column */
+  .game-layout.has-mp-chat:has(.tichu-side-scores) {
+    grid-template-rows: fit-content(55%) minmax(0, 1fr);
+  }
+
+  .game-layout.has-mp-chat:has(.tichu-side-scores) .mp-chat {
+    grid-column: 2;
+    align-self: stretch;
+    max-height: none;
+  }
+}
+
+.tichu-side-scores h3 {
+  margin: 0 0 12px;
+  font: 600 20px var(--serif);
+}
+
+.tichu-side-totals {
+  display: grid;
+  gap: 6px;
+}
+
+.tichu-side-totals div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tichu-side-totals span {
+  overflow-wrap: anywhere;
+  font: 14px var(--sans);
+}
+
+.tichu-side-totals strong {
+  font: 600 24px var(--serif);
+}
+
+.tichu-side-hands {
+  min-height: 0;
+  margin-top: 12px;
+  overflow-y: auto;
+}
+
+.tichu-side-hands .scorecard-table,
+.tichu-side-hands .tichu-finish-order {
+  font: 12px var(--sans);
+}
+
+.tichu-side-hands .scorecard-table th,
+.tichu-side-hands .scorecard-table td {
+  padding: 5px 3px;
+}
+
+.tichu-side-hands thead th {
+  position: sticky;
+  top: 0;
+  background: #fffdf8;
+}
+
+.tichu-side-empty,
+.tichu-side-target {
+  margin: 12px 0 0;
+  color: #5d6f66;
+  font: 12px var(--sans);
+}
+
+/* Small windows: tighter cards, so all 14 still fit the narrower table */
+@media (min-width: 721px) and (max-height: 680px), (min-width: 721px) and (max-width: 1023px) {
+  .tichu-table .hand {
+    gap: 0;
+  }
+}
+
+/* Online on small screens the chat is fixed to the bottom: end the table above it */
+@media (max-width: 900px) {
+  .game-screen.multiplayer-active .game-area:has(.tichu-table) {
+    --tichu-table-h: clamp(420px, calc(100dvh - 126px - min(180px, 38dvh)), 820px);
+    padding-bottom: calc(min(180px, 38dvh) + 10px + env(safe-area-inset-bottom));
+  }
+
+  .game-screen.multiplayer-active .game-area:has(.tichu-table) .mp-chat {
+    max-height: min(168px, 38dvh);
+  }
+}
