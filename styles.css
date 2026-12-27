@@ -254,6 +254,9 @@ body.in-game .google-auto-placed{display:none!important}
 .tichu-table-points{position:absolute;inset:0;pointer-events:none;z-index:6}
 .tichu-player-points{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:min(180px,28vw);z-index:1}
 .tichu-player-points.player-0{bottom:calc(var(--table-hand-height) + 28px);left:50%;transform:translateX(-50%)}
+/* The score sits above the other players' cards, and its total stays in view in a long match. */
+.tichu-hand-complete .hearts-scorecard{z-index:20}
+.tichu-table .hearts-scorecard .total-row td{position:sticky;bottom:0;background:#fffaf1;border-top:0;box-shadow:inset 0 2px 0 var(--ink)}
 .tichu-hand-complete .tichu-player-points.player-0{bottom:14px}
 .tichu-player-points.player-1{top:68px;left:50%;transform:translateX(-50%)}
 .tichu-hand-complete .tichu-player-points.player-1{top:10px}
