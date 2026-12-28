@@ -1486,3 +1486,133 @@ body.in-game .header-auth-panel {
     max-height: min(168px, 38dvh);
   }
 }
+
+/* Online, before the game: who is at the table, and the start button */
+.tichu-waiting-room {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: min(440px, 94%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 18px;
+  background: #fffaf1;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 16px 40px #0b302766;
+}
+
+.tichu-waiting-room h3 {
+  margin: 0 0 14px;
+  font: 600 24px var(--serif);
+}
+
+.tichu-waiting-room p {
+  margin: 0 0 12px;
+  color: #5c6f66;
+  font: 14px/1.5 var(--sans);
+}
+
+.tichu-waiting-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.tichu-waiting-teams > div {
+  min-width: 0;
+}
+
+.tichu-waiting-teams h4 {
+  margin: 0 0 6px;
+  color: #5c6f66;
+  font: 600 12px var(--sans);
+}
+
+.tichu-waiting-teams ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tichu-waiting-teams li {
+  display: grid;
+  align-content: center;
+  height: 52px;
+  padding: 0 12px;
+  border: 1px solid #c9d4cc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tichu-waiting-teams li.ready {
+  border-color: #8fb5a4;
+  background: #edf5f0;
+}
+
+.tichu-waiting-teams li.free {
+  border-style: dashed;
+  background: none;
+  color: #5c6f66;
+}
+
+.tichu-waiting-teams li span {
+  overflow: hidden;
+  font: 600 14px/1.3 var(--sans);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tichu-waiting-teams li em {
+  color: #2f6b55;
+  font: 12px/1.3 var(--sans);
+}
+
+.tichu-waiting-teams li em:empty {
+  display: none;
+}
+
+.tichu-waiting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tichu-waiting-actions button {
+  width: auto;
+  margin: 0;
+}
+
+.tichu-waiting-room .lobby-field {
+  margin: 14px 0 0;
+  text-align: left;
+}
+
+/* Up to three mute buttons: they wrap instead of being cut off */
+.mp-chat-head {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.mp-chat-head .eyebrow {
+  flex: 1 1 auto;
+}
+
+.mp-chat-head .mp-mute {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+@media (min-width: 721px) {
+  .mp-chat-head:not(:has(.mp-mute:only-of-type)) .eyebrow {
+    flex-basis: 100%;
+  }
+}
