@@ -1281,15 +1281,42 @@ body.in-game .header-auth-panel {
   display: none;
 }
 
+.tichu-player-points-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Cards that were never played: lighter, with overlapping rows, so they are not taken for won cards */
+.tichu-player-points-group.in-hand .tichu-player-points-cards {
+  background: #eef6f126;
+  border: 1px dashed #eef6f1aa;
+}
+
+.tichu-player-points-group.in-hand .tichu-point-card {
+  margin-bottom: calc(var(--tichu-point-card-h) * -0.36);
+}
+
+.tichu-player-points-group.in-hand .tichu-player-points-cards {
+  padding-bottom: calc(var(--tichu-point-card-h) * 0.36 + 5px);
+}
+
 .tichu-score-hidden {
-  --tichu-point-card-h: 62px;
+  --tichu-point-card-h: clamp(38px, calc(var(--tichu-table-h) * 0.075), 54px);
   --tichu-point-card-w: calc(var(--tichu-point-card-h) * 5 / 7);
 }
 
-/* The side players' cards go below their names and grow downwards, beside yours. */
+/* The side players move up. Their cards go below their names and grow downwards, beside yours. */
+.tichu-score-hidden .opponent.left,
+.tichu-score-hidden .opponent.right {
+  top: 34%;
+  bottom: auto;
+}
+
 .tichu-score-hidden .tichu-player-points.player-2,
 .tichu-score-hidden .tichu-player-points.player-3 {
-  top: calc(50% + 62px);
+  top: calc(34% + 64px);
   transform: none;
 }
 
@@ -1302,24 +1329,43 @@ body.in-game .header-auth-panel {
 }
 
 .tichu-score-hidden .tichu-player-points {
-  max-width: min(250px, 31%);
+  gap: 8px;
+  max-width: min(250px, 32%);
+}
+
+/* There is room to the sides of your partner's name, but little below it */
+.tichu-score-hidden .tichu-player-points.player-1 {
+  flex-direction: row;
+  align-items: flex-start;
+  width: max-content;
+  max-width: 88%;
+}
+
+.tichu-score-hidden .player-1 .tichu-player-points-group {
+  max-width: 270px;
 }
 
 .tichu-score-hidden .tichu-player-points-total {
-  font: 600 15px var(--sans);
+  font: 600 14px var(--sans);
+  white-space: nowrap;
+}
+
+/* The space of this button goes to the cards. It is back when the score is. */
+.tichu-score-hidden .action-panel {
+  visibility: hidden;
 }
 
 .tichu-hidden-score {
   position: absolute;
   left: 50%;
-  top: 46%;
+  top: 42%;
   z-index: 7;
   transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  width: min(220px, 48%);
+  width: min(220px, 32%);
   text-align: center;
 }
 
@@ -1361,6 +1407,32 @@ body.in-game .header-auth-panel {
 
 .tichu-table .tichu-trick .trick-seat {
   max-width: none;
+}
+
+/* A long play overlaps as much as it must to fit the space for the trick. */
+.tichu-table .tichu-trick {
+  container-type: inline-size;
+}
+
+.tichu-table .trick-seat-cards {
+  gap: 0;
+}
+
+.tichu-table .trick-seat-cards .game-card:not(:first-child) {
+  margin-left: min(3px, (100cqw - var(--card-face-w)) / (var(--cards) - 1) - var(--card-face-w));
+}
+
+.tichu-table .trick-seat-count {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #10261f;
+  color: #fffaf1;
+  font: 600 12px/1.2 var(--sans);
+  white-space: nowrap;
 }
 
 /* Cards of a won trick on their way to the player who gets them (tichu-sweep.js) */
@@ -1462,15 +1534,43 @@ body.in-game .header-auth-panel {
   }
 
   .tichu-score-hidden {
-    --tichu-point-card-h: 37px;
+    --tichu-point-card-h: clamp(29px, calc(var(--tichu-table-h) * 0.058), 37px);
+  }
+
+  .tichu-score-hidden .tichu-player-points {
+    max-width: 33%;
+  }
+
+  .tichu-hidden-score .next-round,
+  .tichu-hidden-score .secondary {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .tichu-score-hidden .tichu-player-points.player-1 {
+    max-width: 96%;
+  }
+
+  .tichu-score-hidden .player-1 .tichu-player-points-group {
+    max-width: 165px;
+  }
+
+  .tichu-score-hidden .tichu-player-points-cards {
+    gap: 1px;
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .tichu-score-hidden .tichu-player-points-total {
+    font-size: 12px;
   }
 
   .tichu-score-hidden .tichu-player-points.player-2 {
-    left: 2px;
+    left: 0;
   }
 
   .tichu-score-hidden .tichu-player-points.player-3 {
-    right: 2px;
+    right: 0;
   }
 
   .tichu-table .tichu-trick {
